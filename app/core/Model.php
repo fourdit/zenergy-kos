@@ -53,14 +53,23 @@ class Model
      * @param string $idColumn
      * @return mixed
      */
+    public function getByIdProfile($id, $idColumn = 'id')
+    {
+        $sql = "SELECT * FROM {$this->table} WHERE $idColumn = :id LIMIT 1";
+        $this->db->query($sql);
+        $this->db->bind(':id', $id);
+        $this->db->execute();  // <--- INI YANG SELAMA INI KURANG!!!
+        return $this->db->fetch();
+    }
+
     public function getById($id)
-{
-    $sql = "SELECT * FROM {$this->table} WHERE $idColumn = :id LIMIT 1";
-    $this->db->query($sql);
-    $this->db->bind(':id', $id);
-    $this->db->execute();  // <--- INI YANG SELAMA INI KURANG!!!
-    return $this->db->fetch();
-}
+    {
+        $sql = "SELECT * FROM {$this->table} WHERE $idColumn = :id LIMIT 1";
+        $this->db->query($sql);
+        $this->db->bind(':id', $id);
+        $this->db->execute();  // <--- INI YANG SELAMA INI KURANG!!!
+        return $this->db->fetch();
+    }
 
     /**
      * Ambil satu record berdasarkan kondisi tertentu

@@ -118,7 +118,10 @@
                                         <td style="text-align: center;"><?= formatDesimal($alat['durasi_jam_perminggu'], 0) ?> jam / minggu</td>
                                         <td style="text-align: center;"><?= $alat['daya_watt'] ?> watt</td>
                                         <td style="text-align: right; font-weight: 600;">
-                                            <?= formatRupiah($alat['kwh_perminggu'] * $kamar['harga_per_kwh']) ?>
+                                            <?php 
+                                            $harga = $kamar['harga_per_kwh'] ?? 0;
+                                            echo formatRupiah($alat['kwh_perminggu'] * $harga);
+                                            ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

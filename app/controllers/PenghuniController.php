@@ -51,7 +51,7 @@ class PenghuniController extends Controller {
         if ($catatan) {
             $alat_list = $this->alatModel->getByCatatan($catatan['id_catatan']);
             $total_kwh_minggu = $this->alatModel->getTotalKwh($catatan['id_catatan']);
-            $biaya_minggu = $total_kwh_minggu * $kamar['harga_per_kwh'];
+            $biaya_minggu = $total_kwh_minggu * ($kamar['harga_per_kwh'] ?? 0);
         }
         
         // Get semua catatan dalam bulan (untuk check minggu mana yang ada data)

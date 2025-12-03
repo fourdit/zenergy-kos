@@ -18,7 +18,7 @@ class ProfileController extends Controller {
      */
     public function index() {
         $id_pengguna = $_SESSION['id_pengguna'];
-        $user = $this->penggunaModel->getById($id_pengguna, 'id_pengguna');
+        $user = $this->penggunaModel->getByIdProfile($id_pengguna, 'id_pengguna');
         
         $this->view('profile/profile', ['user' => $user]);
     }
@@ -28,7 +28,7 @@ class ProfileController extends Controller {
      */
     public function update() {
         if (!$this->isPost()) {
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
@@ -57,7 +57,7 @@ class ProfileController extends Controller {
         
         if (!empty($errors)) {
             $this->setFlash('error', implode('<br>', $errors));
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
@@ -77,7 +77,7 @@ class ProfileController extends Controller {
             $this->setFlash('error', 'Gagal memperbarui profil!');
         }
         
-        $this->redirect('profile');
+        $this->redirect('profile/index');
     }
     
     /**
@@ -85,17 +85,17 @@ class ProfileController extends Controller {
      */
     public function updateFoto() {
         if (!$this->isPost()) {
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
         $id_pengguna = $_SESSION['id_pengguna'];
-        $user = $this->penggunaModel->getById($id_pengguna, 'id_pengguna');
+        $user = $this->penggunaModel->getByIdProfile($id_pengguna, 'id_pengguna');
         
         // Upload foto baru
         if (!isset($_FILES['foto_profil']) || $_FILES['foto_profil']['error'] === UPLOAD_ERR_NO_FILE) {
             $this->setFlash('error', 'Pilih foto terlebih dahulu!');
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
@@ -103,7 +103,7 @@ class ProfileController extends Controller {
         
         if (!$upload['success']) {
             $this->setFlash('error', $upload['error']);
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
@@ -120,7 +120,7 @@ class ProfileController extends Controller {
             $this->setFlash('error', 'Gagal memperbarui foto profil!');
         }
         
-        $this->redirect('profile');
+        $this->redirect('profile/index');
     }
     
     /**
@@ -128,12 +128,12 @@ class ProfileController extends Controller {
      */
     public function hapusAkun() {
         if (!$this->isPost()) {
-            $this->redirect('profile');
+            $this->redirect('profile/index');
             return;
         }
         
         $id_pengguna = $_SESSION['id_pengguna'];
-        $user = $this->penggunaModel->getById($id_pengguna, 'id_pengguna');
+        $user = $this->penggunaModel->getByIdProfile($id_pengguna, 'id_pengguna');
         
         // Hapus foto profil jika ada
         if ($user['foto_profil']) {
@@ -150,7 +150,7 @@ class ProfileController extends Controller {
             $this->redirect('auth/login');
         } else {
             $this->setFlash('error', 'Gagal menghapus akun!');
-            $this->redirect('profile');
+            $this->redirect('profile/index');
         }
     }
 }

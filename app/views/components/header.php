@@ -24,7 +24,7 @@
                     <a href="<?= BASE_URL ?>/<?= $_SESSION['role'] ?>/dashboard" class="navbar-link">
                         Dashboard
                     </a>
-                    <a href="<?= BASE_URL ?>/profile" class="navbar-link">
+                    <a href="<?= BASE_URL ?>/profile/index" class="navbar-link">
                         Profil
                     </a>
                     <a href="<?= BASE_URL ?>/auth/logout" class="navbar-link" 
@@ -33,7 +33,7 @@
                     </a>
 
                     <!-- Avatar -->
-                    <a href="<?= BASE_URL ?>/profile">
+                    <a href="<?= BASE_URL ?>/profile/index">
                         <?php if (!empty($_SESSION['foto_profil'])): ?>
                             <img src="<?= UPLOAD_PROFIL_URL ?>/<?= $_SESSION['foto_profil'] ?>" 
                                  alt="Profil" class="avatar">

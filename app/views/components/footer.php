@@ -6,7 +6,6 @@
             <div style="text-align: center; color: var(--gray-600); font-size: 0.875rem;">
                 <p>&copy; <?= date('Y') ?> Zenergy Kos. Kelompok 8 - Rekayasa Sistem Informasi.</p>
                 <p style="margin-top: 0.5rem;">
-                    Dibuat oleh: Rifky Aditya Harun, Farah Aliya Rochman, Denisha Firdianti, Vioneta Holyvia Santoso
                 </p>
             </div>
         </div>

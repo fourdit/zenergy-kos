@@ -31,19 +31,23 @@ if (isset($_GET['url'])) {
         
         if (file_exists($controllerFile)) {
             $controller = $controllerName;
-            unset($url[0]);
         }
     }
     
     // Method
     if (isset($url[1]) && !empty($url[1])) {
         $method = $url[1];
-        unset($url[1]);
     }
     
-    // Parameters
-    $params = $url ? array_values($url) : [];
+    // Parameters (mulai dari index 2)
+    $params = array_slice($url, 2);
 }
+
+// Debug (uncomment untuk debugging)
+// echo "Controller: $controller<br>";
+// echo "Method: $method<br>";
+// echo "Params: " . print_r($params, true) . "<br>";
+// exit;
 
 // Load controller
 $controllerFile = APP_PATH . '/controllers/' . $controller . '.php';
