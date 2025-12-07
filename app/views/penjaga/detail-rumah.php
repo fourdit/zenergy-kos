@@ -72,12 +72,26 @@
     <div class="grid grid-cols-2 gap-md">
         <?php foreach ($kamar_list as $item): ?>
             <div class="card" style="position: relative;">
-                <!-- Tombol Tambah Catatan -->
-                <a href="<?= BASE_URL ?>/penjaga/pilihMinggu/<?= $item['kamar']['id_kamar'] ?>?bulan=<?= $bulan ?>&tahun=<?= $tahun ?>" 
-                   class="btn btn-primary btn-sm"
-                   style="position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0;">
-                    +
-                </a>
+                <!-- Tombol Tambah/Lihat Catatan -->
+                <div style="position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.5rem;">
+                    <!-- Tombol Lihat/Edit Catatan (jika sudah ada data) -->
+                    <?php if ($item['total_kwh'] > 0): ?>
+                        <a href="<?= BASE_URL ?>/penjaga/lihatCatatan/<?= $item['kamar']['id_kamar'] ?>?bulan=<?= $bulan ?>&tahun=<?= $tahun ?>" 
+                           class="btn btn-cyan btn-sm"
+                           title="Lihat/Edit Catatan"
+                           style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0;">
+                            📋
+                        </a>
+                    <?php endif; ?>
+                    
+                    <!-- Tombol Tambah Catatan -->
+                    <a href="<?= BASE_URL ?>/penjaga/pilihMinggu/<?= $item['kamar']['id_kamar'] ?>?bulan=<?= $bulan ?>&tahun=<?= $tahun ?>" 
+                       class="btn btn-primary btn-sm"
+                       title="Tambah Catatan"
+                       style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0;">
+                        +
+                    </a>
+                </div>
 
                 <h4 style="margin-bottom: 0.5rem;"><?= $item['kamar']['nama_kamar'] ?></h4>
                 <p style="font-size: 0.875rem; color: var(--gray-600); margin-bottom: 1rem;">

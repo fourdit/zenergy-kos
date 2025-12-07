@@ -201,6 +201,61 @@ class PenjagaController extends Controller {
     }
     
     /**
+     * Lihat catatan penggunaan (untuk akses edit)
+     */
+    public function lihatCatatan($id_kamar) {
+        // Cek akses
+        $kamar = $this->kamarModel->getById($id_kamar);
+        $rumah = $this->rumahModel->getById($kamar['id_rumah']);
+        
+        if (!$rumah || $rumah['email_penjaga'] != $_SESSION['email']) {
+            $this->setFlash('error', 'Akses ditolak!');
+            $this->redirect('penjaga/dashboard');
+            return;
+        }
+        
+        $bulan = $this->get('bulan', date('n'));
+        $tahun = $this->get('tahun', date('Y'));
+        $minggu = $this->get('minggu', 1);
+        
+        // Get catatan untuk minggu yang dipilih
+        $catatan = $this->catatanModel->getCatatan($id_kamar, $minggu, $bulan, $tahun);
+        
+        $alat_list = [];
+        $total_kwh = 0;
+        $biaya = 0;
+        
+        if ($catatan) {
+            $alat_list = $this->alatModel->getByCatatan($catatan['id_catatan']);
+            $total_kwh = $this->alatModel->getTotalKwh($catatan['id_catatan']);
+            $biaya = $total_kwh * $kamar['harga_per_kwh'];
+        }
+        
+        // Get semua catatan dalam bulan (untuk check minggu mana yang ada data)
+        $catatan_bulan = $this->catatanModel->getCatatanBulan($id_kamar, $bulan, $tahun);
+        $minggu_terisi = array_column($catatan_bulan, 'minggu');
+        
+        // Get date range untuk minggu terpilih
+        $date_range = getMingguDateRange($minggu, $bulan, $tahun);
+        
+        $data = [
+            'kamar' => $kamar,
+            'bulan' => $bulan,
+            'tahun' => $tahun,
+            'nama_bulan' => getNamaBulan($bulan),
+            'minggu' => $minggu,
+            'minggu_terisi' => $minggu_terisi,
+            'catatan' => $catatan,
+            'alat_list' => $alat_list,
+            'total_kwh' => $total_kwh,
+            'biaya' => $biaya,
+            'date_range' => $date_range
+        ];
+        
+        $this->view('penjaga/lihat-catatan', $data);
+    }
+    
+    /**
      * Edit catatan penggunaan
      */
     public function editCatatan($id_catatan) {

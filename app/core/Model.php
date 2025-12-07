@@ -58,7 +58,7 @@ class Model
         $sql = "SELECT * FROM {$this->table} WHERE $idColumn = :id LIMIT 1";
         $this->db->query($sql);
         $this->db->bind(':id', $id);
-        $this->db->execute();  // <--- INI YANG SELAMA INI KURANG!!!
+        $this->db->execute();  
         return $this->db->fetch();
     }
 
@@ -67,7 +67,7 @@ class Model
         $sql = "SELECT * FROM {$this->table} WHERE $idColumn = :id LIMIT 1";
         $this->db->query($sql);
         $this->db->bind(':id', $id);
-        $this->db->execute();  // <--- INI YANG SELAMA INI KURANG!!!
+        $this->db->execute();  
         return $this->db->fetch();
     }
 
@@ -95,8 +95,8 @@ class Model
 
     /**
      * Insert data baru
-     * @param array $data Contoh: ['nama' => 'Budi', 'email' => 'budi@mail.com']
-     * @return int Last Insert ID
+     * @param array 
+     * @return int 
      */
     public function insert($data)
     {

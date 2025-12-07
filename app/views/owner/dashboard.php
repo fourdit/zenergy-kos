@@ -96,19 +96,6 @@
                                     <?= formatRupiah($rumah['biaya']) ?>
                                 </span>
                             </div>
-
-                            <!-- Progress Bar -->
-                            <?php 
-                            $persentase = $rumah['persentase_terisi'];
-                            $progressClass = getProgressClass($persentase);
-                            ?>
-                            <div class="progress">
-                                <div class="progress-bar <?= $progressClass ?>" 
-                                     style="width: <?= $persentase ?>%"></div>
-                            </div>
-                            <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 0.5rem;">
-                                <?= $persentase ?>% kapasitas terisi
-                            </p>
                         </div>
                     </a>
                 </div>
